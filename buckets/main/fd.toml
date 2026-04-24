@@ -1,0 +1,30 @@
+name        = "fd"
+version     = "10.2.0"
+description = "A simple, fast and user-friendly alternative to find."
+homepage    = "https://github.com/sharkdp/fd"
+license     = "Apache-2.0 OR MIT"
+
+[source]
+registry = "docker.io"
+image    = "dhpack/fd"
+
+[arch.x86_64-linux]
+bins = ["fd"]
+
+[arch.aarch64-linux]
+bins = ["fd"]
+
+[arch.x86_64-macos]
+bins = ["fd"]
+
+[arch.aarch64-macos]
+bins = ["fd"]
+
+[arch.x86_64-windows]
+bins = ["fd.exe"]
+
+[arch.aarch64-windows]
+bins = ["fd.exe"]
+
+[checkver]
+github = "sharkdp/fd"

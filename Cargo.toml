@@ -1,0 +1,68 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/dhpack",
+    "crates/dhpack-core",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["dhpack contributors"]
+repository = "https://github.com/dhpack/dhpack"
+
+[workspace.dependencies]
+# CLI
+clap = { version = "4", features = ["derive", "color", "env"] }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+# Error handling
+anyhow = "1"
+thiserror = "2"
+
+# File system / paths
+dirs = "5"
+walkdir = "2"
+
+# Hashing / integrity
+sha2 = "0.10"
+hex = "0.4"
+digest = "0.10"
+
+# HTTP (for non-OCI downloads / API calls)
+reqwest = { version = "0.12", features = ["json", "stream"] }
+
+# Compression / extraction
+flate2 = "1"
+tar = "0.4"
+zip = "2"
+zstd = "0.13"
+xz2 = "0.1"
+
+# Semver
+semver = { version = "1", features = ["serde"] }
+
+# Logging / tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Progress display
+indicatif = "0.17"
+console = "0.15"
+
+# Regex
+regex = "1"
+
+# Platform detection
+platforms = "3"
+
+# Tempfile
+tempfile = "3"

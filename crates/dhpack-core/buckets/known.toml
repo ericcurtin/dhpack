@@ -1,0 +1,24 @@
+# Known dhpack buckets — analogous to Scoop's buckets.json.
+#
+# Each entry defines a named bucket with an optional Git URL and/or OCI image
+# reference.  `dhpack bucket add <name>` uses this list when no URL is given.
+
+[buckets.main]
+description = "The default dhpack bucket — curated cross-platform packages"
+git = "https://github.com/dhpack/bucket-main"
+oci = "docker.io/dhpack/bucket-main:latest"
+
+[buckets.extras]
+description = "Extra packages not in the main bucket"
+git = "https://github.com/dhpack/bucket-extras"
+oci = "docker.io/dhpack/bucket-extras:latest"
+
+[buckets.versions]
+description = "Older and pinned versions of packages"
+git = "https://github.com/dhpack/bucket-versions"
+oci = "docker.io/dhpack/bucket-versions:latest"
+
+[buckets.nightly]
+description = "Nightly / pre-release builds"
+git = "https://github.com/dhpack/bucket-nightly"
+oci = "docker.io/dhpack/bucket-nightly:latest"

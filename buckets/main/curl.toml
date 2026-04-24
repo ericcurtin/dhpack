@@ -1,0 +1,33 @@
+name        = "curl"
+version     = "8.12.1"
+description = "A command line tool and library for transferring data with URLs."
+homepage    = "https://curl.se"
+license     = "curl"
+
+[source]
+registry = "docker.io"
+image    = "dhpack/curl"
+
+[arch.x86_64-linux]
+bins = ["curl"]
+
+[arch.aarch64-linux]
+bins = ["curl"]
+
+[arch.x86_64-macos]
+bins = ["curl"]
+
+[arch.aarch64-macos]
+bins = ["curl"]
+
+[arch.x86_64-windows]
+bins = ["curl.exe"]
+env_add_path = ["bin"]
+
+[arch.aarch64-windows]
+bins = ["curl.exe"]
+env_add_path = ["bin"]
+
+[checkver]
+url   = "https://curl.se/download.html"
+regex = "curl (\\d+\\.\\d+\\.\\d+)"

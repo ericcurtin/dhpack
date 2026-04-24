@@ -1,0 +1,33 @@
+name        = "ripgrep"
+version     = "14.1.1"
+description = "A line-oriented search tool that recursively searches directories for a regex pattern."
+homepage    = "https://github.com/BurntSushi/ripgrep"
+license     = "MIT OR Unlicense"
+
+[source]
+registry = "docker.io"
+image    = "dhpack/ripgrep"
+
+# Per-arch activation specs.  Each entry tells dhpack which files to expose
+# as shims in ~/.dhpack/bin/.
+
+[arch.x86_64-linux]
+bins = ["rg"]
+
+[arch.aarch64-linux]
+bins = ["rg"]
+
+[arch.x86_64-macos]
+bins = ["rg"]
+
+[arch.aarch64-macos]
+bins = ["rg"]
+
+[arch.x86_64-windows]
+bins = ["rg.exe"]
+
+[arch.aarch64-windows]
+bins = ["rg.exe"]
+
+[checkver]
+github = "BurntSushi/ripgrep"
