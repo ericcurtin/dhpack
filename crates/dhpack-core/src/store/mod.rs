@@ -14,8 +14,8 @@
 //! │       │   │   └── receipt.json    install metadata
 //! │       │   └── ... (package files)
 //! │       └── current -> <version>/   symlink / junction to active version
-//! ├── buckets/
-//! │   └── <bucket-name>/      Git-cloned or OCI-pulled bucket
+//! ├── taps/
+//! │   └── <tap-name>/         Git-cloned or OCI-pulled tap
 //! │       └── <name>.toml     manifests
 //! ├── cache/
 //! │   └── <digest>.oci        downloaded OCI blobs
@@ -41,7 +41,7 @@ impl Store {
     pub fn open(root: PathBuf) -> Result<Self> {
         std::fs::create_dir_all(root.join("bin"))?;
         std::fs::create_dir_all(root.join("pkgs"))?;
-        std::fs::create_dir_all(root.join("buckets"))?;
+        std::fs::create_dir_all(root.join("taps"))?;
         std::fs::create_dir_all(root.join("cache"))?;
         Ok(Self { root })
     }
@@ -69,8 +69,8 @@ impl Store {
         self.root.join("pkgs")
     }
 
-    pub fn buckets_dir(&self) -> PathBuf {
-        self.root.join("buckets")
+    pub fn taps_dir(&self) -> PathBuf {
+        self.root.join("taps")
     }
 
     pub fn cache_dir(&self) -> PathBuf {

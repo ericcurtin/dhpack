@@ -1,7 +1,7 @@
-# Known dhpack buckets — analogous to Scoop's buckets.json.
+# Known dhpack taps — official tap registry.
 #
-# Each entry defines a named bucket with an optional Git URL and/or OCI image
-# reference.  `dhpack bucket add <name>` uses this list when no URL is given.
+# Each entry defines a named tap with an optional Git URL and/or OCI image
+# reference.  `dhpack tap <name>` uses this list when no URL is given.
 
 [buckets.main]
 description = "The default dhpack bucket — curated cross-platform packages"

@@ -1,10 +1,8 @@
-//! Bucket management — dhpack's equivalent of Homebrew taps or Scoop buckets.
+//! Tap management — a tap is a collection of package manifests stored either as:
+//! 1. A Git repository (cloned into `~/.dhpack/taps/<name>/`)
+//! 2. An OCI artifact (pulled on demand)
 //!
-//! A *bucket* is a collection of package manifests stored either as:
-//! 1. A Git repository (cloned into `~/.dhpack/buckets/<name>/`)
-//! 2. An OCI artifact on Docker Hub (pulled on demand)
-//!
-//! The default bucket is `main`, backed by Docker Hub at
+//! The default tap is `main`, backed by Docker Hub at
 //! `docker.io/dhpack/bucket-main`.
 
 use std::collections::HashMap;
@@ -83,7 +81,7 @@ pub struct Registry {
 
 impl Registry {
     pub fn from_store(store: &Store) -> Result<Self> {
-        let dir = store.buckets_dir();
+        let dir = store.taps_dir();
         let mut buckets = Vec::new();
 
         if dir.exists() {

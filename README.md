@@ -2,7 +2,7 @@
 
 A cross-platform package manager backed by Docker Hub OCI registries.
 
-dhpack takes the best ideas from [Homebrew](https://brew.sh) and [Scoop](https://scoop.sh) and combines them with the OCI distribution ecosystem. Packages are stored as OCI artifacts on any compliant registry — Docker Hub by default — so there is no separate CDN to operate. OCI content addressing means every installed version is pinned to an immutable digest.
+dhpack takes inspiration from [Homebrew](https://brew.sh) and combines it with the OCI distribution ecosystem. Packages are stored as OCI artifacts on any compliant registry — Docker Hub by default — so there is no separate CDN to operate. OCI content addressing means every installed version is pinned to an immutable digest.
 
 **Supported platforms:** `x86_64` and `aarch64` on Linux, macOS, and Windows.
 
@@ -24,11 +24,11 @@ Everything lives under `~/.dhpack/` (overridable with `--home` or `$DHPACK_HOME`
 │       ├── <version>/      extracted package tree
 │       │   ├── .dhpack/
 │       │   │   ├── manifest.toml   manifest snapshot at install time
-│       │   │   └── receipt.json    install metadata (target, bucket, digest)
+│       │   │   └── receipt.json    install metadata (target, tap, digest)
 │       │   └── ...         package files
 │       └── current         symlink (Unix) / junction (Windows) → active version
-├── buckets/
-│   └── <bucket-name>/      Git-cloned or OCI-pulled manifests
+├── taps/
+│   └── <tap-name>/         Git-cloned or OCI-pulled manifests
 │       └── <name>.toml
 ├── cache/                  downloaded OCI blobs
 └── config.toml             user configuration
@@ -42,7 +42,7 @@ Upgrading a package atomically rewrites the `current` link so tools that follow 
 dhpack install <pkg>...          Install packages
 dhpack uninstall <pkg>...        Remove packages
 dhpack upgrade [<pkg>...]        Upgrade one or all packages
-dhpack search <query>            Search across all buckets
+dhpack search <query>            Search across all taps
 dhpack info <pkg>                Show package details
 dhpack list                      List installed packages
 dhpack prefix <pkg>              Print the install prefix
@@ -50,10 +50,10 @@ dhpack which <cmd>               Resolve a shim to its real path
 dhpack cleanup [--prune-cache]   Remove old versions and stale cache
 dhpack doctor                    Diagnose configuration problems
 
-dhpack bucket add <name> [url]   Add a bucket
-dhpack bucket remove <name>      Remove a bucket
-dhpack bucket list               List configured buckets
-dhpack bucket known              Show well-known official buckets
+dhpack tap                       List installed taps
+dhpack tap <name> [url]          Tap a repository by name or URL
+dhpack tap --list-official       Show well-known official taps
+dhpack untap <name>              Remove a tap
 ```
 
 Global flags available on every subcommand:
@@ -66,7 +66,7 @@ Global flags available on every subcommand:
 
 ## Packages (manifests)
 
-A manifest is a TOML file stored in a bucket. The `[source]` block points to an OCI image; per-architecture `[arch.*]` tables declare which files to expose as shims.
+A manifest is a TOML file stored in a tap. The `[source]` block points to an OCI image; per-architecture `[arch.*]` tables declare which files to expose as shims.
 
 ```toml
 name        = "ripgrep"
@@ -146,22 +146,28 @@ bins = [{ path = "rg", alias = "ripgrep" }]
 bins = [{ path = "rg", alias = "rg-json", args = ["--json"] }]
 ```
 
-## Buckets
+## Taps
 
-A *bucket* is a collection of manifests — the dhpack equivalent of a Homebrew tap or a Scoop bucket. Buckets can be backed by a Git repository or by an OCI artifact.
+A *tap* is a collection of manifests — the dhpack equivalent of a Homebrew tap. Taps can be backed by a Git repository or by an OCI artifact.
 
 ```sh
-# Add a well-known bucket by name
-dhpack bucket add main
+# Tap a well-known repository by name
+dhpack tap main
 
-# Add a bucket from a Git URL
-dhpack bucket add myorg https://github.com/myorg/dhpack-bucket
+# Tap a repository from a Git URL
+dhpack tap myorg https://github.com/myorg/dhpack-tap
 
-# Add a bucket from an OCI image
-dhpack bucket add internal ghcr.io/myorg/dhpack-internal:latest
+# Tap a repository from an OCI image
+dhpack tap internal ghcr.io/myorg/dhpack-internal:latest
+
+# List installed taps
+dhpack tap
+
+# Remove a tap
+dhpack untap myorg
 ```
 
-### Well-known buckets
+### Well-known taps
 
 | Name | Description |
 |---|---|
@@ -233,14 +239,14 @@ This produces one shared library per platform in `build/`, suitable for embeddin
 
 ## Dependency resolution
 
-Dependencies declared in `depends` are resolved with a depth-first topological sort (the same algorithm as Scoop's `Get-Dependency`). Circular dependencies are detected and reported as errors. Already-installed packages are skipped unless `--force` is passed.
+Dependencies declared in `depends` are resolved with a depth-first topological sort. Circular dependencies are detected and reported as errors. Already-installed packages are skipped unless `--force` is passed.
 
 ```toml
 # Example: a package that depends on curl
 depends = ["curl", "main/git@>=2.40"]
 ```
 
-The format for each entry is `[bucket/]name[@version-req]`.
+The format for each entry is `[tap/]name[@version-req]`.
 
 ## OCI transport library
 
@@ -269,7 +275,7 @@ crates/
 │       ├── transport/  unsafe FFI bindings + safe Rust wrapper
 │       ├── manifest/   TOML manifest parsing
 │       ├── resolve/    dependency resolution
-│       ├── registry/   bucket management
+│       ├── registry/   tap management
 │       ├── store/      ~/.dhpack store layout
 │       ├── platform/   target-triple detection
 │       └── extract/    archive extraction (tar.gz/xz/zst/zip)

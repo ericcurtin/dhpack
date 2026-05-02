@@ -37,14 +37,14 @@ pub async fn run(_args: DoctorArgs, store: &Store) -> Result<()> {
         }
     }, &mut ok);
 
-    // 3. Check at least one bucket is configured.
-    check("at least one bucket", || {
-        let dir = store.buckets_dir();
+    // 3. Check at least one tap is configured.
+    check("at least one tap", || {
+        let dir = store.taps_dir();
         if dir.exists() && std::fs::read_dir(&dir)?.next().is_some() {
             Ok(())
         } else {
             Err(anyhow::anyhow!(
-                "No buckets configured. Add one with:\n  dhpack bucket add main"
+                "No taps configured. Add one with:\n  dhpack tap main"
             ))
         }
     }, &mut ok);

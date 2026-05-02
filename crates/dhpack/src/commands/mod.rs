@@ -1,4 +1,3 @@
-pub mod bucket;
 pub mod cleanup;
 pub mod doctor;
 pub mod info;
@@ -6,6 +5,8 @@ pub mod install;
 pub mod list;
 pub mod prefix;
 pub mod search;
+pub mod tap;
 pub mod uninstall;
+pub mod untap;
 pub mod upgrade;
 pub mod which;

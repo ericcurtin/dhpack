@@ -50,9 +50,11 @@ enum Commands {
     /// List installed packages.
     List(commands::list::ListArgs),
 
-    /// Manage buckets (package repositories).
-    #[command(subcommand)]
-    Bucket(commands::bucket::BucketCommands),
+    /// Tap a formula repository, or list installed taps with no arguments.
+    Tap(commands::tap::TapArgs),
+
+    /// Remove an installed tap.
+    Untap(commands::untap::UntapArgs),
 
     /// Show the install path for a package.
     Prefix(commands::prefix::PrefixArgs),
@@ -96,7 +98,8 @@ async fn main() -> Result<()> {
         Commands::Search(args) => commands::search::run(args, &store).await,
         Commands::Info(args) => commands::info::run(args, &store).await,
         Commands::List(args) => commands::list::run(args, &store).await,
-        Commands::Bucket(sub) => commands::bucket::run(sub, &store).await,
+        Commands::Tap(args) => commands::tap::run(args, &store).await,
+        Commands::Untap(args) => commands::untap::run(args, &store),
         Commands::Prefix(args) => commands::prefix::run(args, &store).await,
         Commands::Which(args) => commands::which::run(args, &store).await,
         Commands::Cleanup(args) => commands::cleanup::run(args, &store).await,
